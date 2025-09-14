@@ -1,0 +1,91 @@
+# TSV column to database field mapping for JPO standard data
+# Based on JPO Standard Patent Information (2025/03/24 specification)
+
+application:
+  appNumber: "出願番号"
+  filingDate: "出願日"
+  titleJa: "発明の名称"
+  titleEn: "発明の名称（英語）"
+  kind: "出願種別"
+  status: "最終処分"
+  abstractJa: "要約"
+  abstractEn: "要約（英語）"
+
+publication:
+  pubNumber: "公開番号"
+  appNumber: "出願番号"
+  pubDate: "公開日"
+  kind: "公開種別"
+  docType: "文献種別"
+
+party:
+  name: "出願人名称"
+  nameEn: "出願人名称（英語）"
+  type: "出願人種別"
+  jpoPartyCode: "出願人コード"
+  role: "関係者種別"
+
+ipc:
+  code: "国際特許分類（IPC）"
+  isMain: "主分類フラグ"
+  appNumber: "出願番号"
+
+fi:
+  themeCode: "FIテーマコード"
+  fiCode: "FIコード"
+  appNumber: "出願番号"
+
+fterm:
+  themeCode: "Fタームテーマコード"
+  facet: "Fタームファセット"
+  term: "Fターム"
+  appNumber: "出願番号"
+
+citation:
+  appNumber: "出願番号"
+  citedType: "引用文献種別"
+  citedDocno: "引用文献番号"
+  citedPubno: "引用公報番号"
+  nplText: "非特許文献"
+  category: "引用カテゴリ"
+
+legal_event:
+  appNumber: "出願番号"
+  eventDate: "経過日"
+  eventCode: "経過コード"
+  docCode: "書類コード"
+  detail: "経過内容"
+
+trial:
+  appNumber: "出願番号"
+  caseNumber: "審判番号"
+  type: "審判種別"
+  stage: "審判段階"
+  decisionDate: "審決日"
+  detail: "審判内容"
+
+# Code tables for reference
+code_tables:
+  status_codes:
+    "01": "査定"
+    "02": "取下"
+    "03": "放棄"
+    "04": "拒絶"
+    "05": "登録"
+  
+  event_codes:
+    "AA01": "出願"
+    "AA12": "審査請求"
+    "AA64": "拒絶理由通知"
+    "AA92": "特許査定"
+    "RD01": "登録"
+  
+  ipc_sections:
+    "A": "生活必需品"
+    "B": "処理操作；運輸"
+    "C": "化学；冶金"
+    "D": "繊維；紙"
+    "E": "固定構造物"
+    "F": "機械工学；照明；加熱；武器；爆破"
+    "G": "物理学"
+    "H": "電気"

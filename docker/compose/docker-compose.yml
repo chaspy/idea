@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  db:
+    image: groonga/pgroonga:3.2.4-alpine-16-slim
+    container_name: idea-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-idea}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-idea}
+      POSTGRES_DB: ${POSTGRES_DB:-idea}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --locale=C"
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-idea} -d ${POSTGRES_DB:-idea}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - idea-network
+
+volumes:
+  pg_data:
+    driver: local
+
+networks:
+  idea-network:
+    driver: bridge

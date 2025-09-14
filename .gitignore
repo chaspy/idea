@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+prisma/migrations/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Data files
+data/*
+!data/.gitkeep
+!data/sample/
+
+# Docker
+docker/compose/data/
+
+# Temporary files
+tmp/
+temp/
+.cache/

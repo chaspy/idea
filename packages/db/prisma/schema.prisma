@@ -1,0 +1,185 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model PatentApplication {
+  id           String    @id @default(cuid())
+  appNumber    String    @unique
+  filingDate   DateTime?
+  status       String?
+  kind         String?
+  titleJa      String?   @db.Text
+  titleEn      String?   @db.Text
+  abstractJa   String?   @db.Text
+  abstractEn   String?   @db.Text
+  // embedding    Bytes?    // For pgvector - will store as vector(1024) - disabled until pgvector is available
+  
+  publications Publication[]
+  parties      ApplicationParty[]
+  ipcs         ApplicationIPC[]
+  fis          ApplicationFI[]
+  fterms       ApplicationFTerm[]
+  citations    Citation[]
+  legalEvents  LegalEvent[]
+  trialCases   TrialCase[]
+  
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  
+  @@index([appNumber])
+  @@index([filingDate])
+  @@index([status])
+}
+
+model Publication {
+  pubNumber  String   @id
+  app        PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  appId      String
+  pubDate    DateTime?
+  kind       String?
+  docType    String?
+  
+  @@index([appId])
+  @@index([pubDate])
+}
+
+model Party {
+  id           String   @id @default(cuid())
+  name         String
+  nameEn       String?
+  type         String   // individual, company, etc.
+  jpoPartyCode String?  @unique
+  
+  applications ApplicationParty[]
+  
+  @@index([name])
+  @@index([jpoPartyCode])
+}
+
+model ApplicationParty {
+  appId    String
+  partyId  String
+  role     String   // applicant, inventor, agent, etc.
+  
+  app      PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  party    Party @relation(fields: [partyId], references: [id])
+  
+  @@id([appId, partyId, role])
+  @@index([role])
+}
+
+model IPC {
+  id    String   @id @default(cuid())
+  code  String   @unique  // e.g., "A61K9/51"
+  
+  applications ApplicationIPC[]
+  
+  @@index([code])
+}
+
+model ApplicationIPC {
+  appId   String
+  ipcId   String
+  isMain  Boolean  @default(false)
+  
+  app     PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  ipc     IPC @relation(fields: [ipcId], references: [id])
+  
+  @@id([appId, ipcId])
+  @@index([isMain])
+}
+
+model FI {
+  id         String   @id @default(cuid())
+  themeCode  String
+  fiCode     String
+  
+  applications ApplicationFI[]
+  
+  @@unique([themeCode, fiCode])
+  @@index([themeCode])
+}
+
+model ApplicationFI {
+  appId  String
+  fiId   String
+  
+  app    PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  fi     FI @relation(fields: [fiId], references: [id])
+  
+  @@id([appId, fiId])
+}
+
+model FTerm {
+  id         String   @id @default(cuid())
+  themeCode  String
+  facet      String
+  term       String
+  
+  applications ApplicationFTerm[]
+  
+  @@unique([themeCode, facet, term])
+  @@index([themeCode])
+}
+
+model ApplicationFTerm {
+  appId    String
+  ftermId  String
+  
+  app      PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  fterm    FTerm @relation(fields: [ftermId], references: [id])
+  
+  @@id([appId, ftermId])
+}
+
+model Citation {
+  id          String   @id @default(cuid())
+  appId       String
+  citedType   String   // patent, npl (non-patent literature)
+  citedDocno  String?
+  citedPubno  String?
+  nplText     String?  @db.Text
+  category    String?  // X, Y, A, etc.
+  
+  app         PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  
+  @@index([appId])
+  @@index([citedDocno])
+  @@index([citedPubno])
+  @@index([citedType])
+}
+
+model LegalEvent {
+  id         String    @id @default(cuid())
+  appId      String
+  eventDate  DateTime?
+  eventCode  String?
+  docCode    String?
+  detailJson Json?
+  
+  app        PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  
+  @@index([appId])
+  @@index([eventCode])
+  @@index([eventDate])
+}
+
+model TrialCase {
+  id           String    @id @default(cuid())
+  appId        String
+  caseNumber   String?
+  type         String?   // invalidation, opposition, etc.
+  stage        String?
+  decisionDate DateTime?
+  detailJson   Json?
+  
+  app          PatentApplication @relation(fields: [appId], references: [id], onDelete: Cascade)
+  
+  @@index([appId])
+  @@index([caseNumber])
+}

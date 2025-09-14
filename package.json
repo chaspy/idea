@@ -1,0 +1,26 @@
+{
+  "name": "idea",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JPO Patent Database with Search UI",
+  "scripts": {
+    "bootstrap": "pnpm install && pnpm -r run prisma:generate",
+    "dev": "pnpm -r --parallel dev",
+    "import:sample": "tsx scripts/import-sample.ts",
+    "index:rebuild": "tsx scripts/rebuild-index.ts",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r exec rm -rf node_modules dist",
+    "prisma:generate": "cd packages/db && pnpm prisma generate",
+    "prisma:migrate": "cd packages/db && pnpm prisma migrate dev",
+    "prisma:studio": "cd packages/db && pnpm prisma studio"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
